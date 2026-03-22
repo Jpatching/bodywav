@@ -1,0 +1,5 @@
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.24.0
+pyo>=1.0.5
+PyYAML>=6.0

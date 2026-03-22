@@ -1,0 +1,63 @@
+# AI Camera Instrument — Default Mapping Config
+# Maps body tracking parameters to musical parameters
+
+instrument:
+  name: "default"
+  bpm: 120
+  scale: "minor_pentatonic"
+  root_note: 48  # C3 in MIDI
+
+mappings:
+  # Left hand Y position → pitch
+  left_hand_y:
+    target: "pitch"
+    min_value: 36    # C2
+    max_value: 84    # C6
+    smoothing: 0.3   # 0 = instant, 1 = very smooth
+
+  # Right hand Y position → volume
+  right_hand_y:
+    target: "amplitude"
+    min_value: 0.0
+    max_value: 1.0
+    smoothing: 0.2
+
+  # Left hand X position → filter cutoff
+  left_hand_x:
+    target: "filter_cutoff"
+    min_value: 200    # Hz
+    max_value: 8000   # Hz
+    smoothing: 0.4
+
+  # Right hand X position → reverb mix
+  right_hand_x:
+    target: "reverb_mix"
+    min_value: 0.0
+    max_value: 0.8
+    smoothing: 0.5
+
+  # Hand velocity → note trigger threshold
+  hand_velocity:
+    target: "trigger"
+    threshold: 0.15   # movement speed to trigger a new note
+
+gestures:
+  # Both hands close together → mute
+  hands_together:
+    distance_threshold: 0.1
+    action: "mute"
+
+  # Arms spread wide → swell/chord
+  arms_wide:
+    distance_threshold: 0.7
+    action: "swell"
+
+synth:
+  waveform: "saw"        # sine, saw, square, triangle
+  attack: 0.05           # seconds
+  decay: 0.2
+  sustain: 0.6
+  release: 0.5
+  filter_type: "lowpass"
+  reverb_size: 0.8
+  reverb_damp: 0.5
